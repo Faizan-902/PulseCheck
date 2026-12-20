@@ -4,7 +4,7 @@ import { API_BASE } from '../lib/api.js';
 import './auth.css';
 
 const OAUTH_ERROR_MESSAGES = {
-  google_not_configured: 'Google sign-in is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env.',
+  google_not_configured: 'Google sign-in is unavailable. Use your email and password to continue.',
   google_cancelled: 'Google sign-in was cancelled.',
   google_auth_failed: 'Could not complete Google sign-in. Please try again.'
 };
@@ -86,8 +86,7 @@ function Field({ name, label, error, hint, children, ...inputProps }) {
   );
 }
 
-export function SignIn({ onAuthenticate, serviceError = '', initialMode = 'login' }) {
-  const [mode, setMode] = useState(initialMode);
+export function SignIn({ onAuthenticate, serviceError = '', mode = 'login' }) {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
@@ -105,7 +104,7 @@ export function SignIn({ onAuthenticate, serviceError = '', initialMode = 'login
 
   function changeMode(nextMode) {
     if (busy || nextMode === mode) return;
-    setMode(nextMode);
+    window.location.hash = nextMode === 'signup' ? 'signup' : 'signin';
     setForm((current) => ({ ...current, password: '' }));
     setVisiblePassword(false);
     setErrors({});

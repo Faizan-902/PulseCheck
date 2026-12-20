@@ -84,7 +84,7 @@ export default function App() {
     ) : (
       <SignIn
         key={publicPage}
-        initialMode={publicPage === 'signup' ? 'signup' : 'login'}
+        mode={publicPage === 'signup' ? 'signup' : 'login'}
         onAuthenticate={handleAuthenticate}
         serviceError={auth.authError}
       />
