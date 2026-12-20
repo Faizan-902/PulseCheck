@@ -112,3 +112,34 @@
   text-decoration: none;
   font-size: 14px;
 }
+
+.home-signal {
+  display: block;
+  width: clamp(76px, 10vw, 144px);
+  height: auto;
+  margin: 0 auto 8px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signal-guide { stroke: var(--line); }
+.signal-trace { stroke: var(--accent); stroke-width: 2; }
+.home-action-arrow { display: inline-block; margin-inline-start: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-trace {
+    stroke-dasharray: 1;
+    animation: draw-signal 850ms cubic-bezier(.32, 0, .25, 1) both;
+  }
+  .home-copy h1, .home-copy p, .home-copy .primary-button, .home-hero img {
+    animation: product-enter 520ms var(--motion-settle) backwards;
+  }
+  .home-copy p { animation-delay: 55ms; }
+  .home-copy .primary-button { animation-delay: 95ms; }
+  .home-hero img { animation-delay: 130ms; }
+  .home-action-arrow { transition: transform 180ms var(--motion-settle); }
+  .home-copy .primary-button:is(:hover, :focus-visible) .home-action-arrow {
+    transform: translateX(3px);
+  }
+  @keyframes draw-signal { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

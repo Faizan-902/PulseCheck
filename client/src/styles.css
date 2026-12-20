@@ -396,3 +396,14 @@ p { line-height: 1.55; }
   background: var(--red-bg);
   box-shadow: 0 8px 28px #28272420;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion-settle: cubic-bezier(.2, .75, .25, 1); }
+  @keyframes product-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .auth-form-wrap, .monitor-detail, .success-banner {
+    animation: product-enter 190ms var(--motion-settle);
+  }
+}
