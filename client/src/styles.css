@@ -418,7 +418,6 @@ p { line-height: 1.55; }
     --fast: 180ms;
     --base: 280ms;
     --slow: 480ms;
-    --ambient: 2400ms;
   }
   @keyframes product-enter {
     from { opacity: 0; transform: translateY(6px); }
@@ -436,7 +435,6 @@ p { line-height: 1.55; }
   @keyframes surface-enter { from { opacity: 0; transform: translateY(12px); } }
   @keyframes ink-in { from { opacity: 0; } }
   @keyframes trace-history { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes live-breathe { 50% { opacity: .55; } }
   @keyframes dialog-settle { from { opacity: 0; transform: translateY(8px) scale(.97); } }
   .topbar { animation: ink-in 200ms ease-out; }
   .page-heading { animation: surface-enter 360ms var(--motion-settle) 60ms backwards; }
@@ -447,7 +445,6 @@ p { line-height: 1.55; }
   .monitors-surface { animation: ink-in 360ms ease-out 240ms backwards; }
   .scroll-reveal.in-view { animation: surface-enter 360ms var(--motion-settle); }
   .in-view .latency-line { stroke-dasharray: 1; animation: trace-history 700ms var(--motion-settle); }
-  .system-operational .live-dot { animation: live-breathe var(--ambient) ease-in-out infinite; }
   .nav-item svg { transition: transform var(--fast) var(--motion-tactile); }
   .nav-item:not([aria-current]):hover svg { transform: scale(1.08); }
   .primary-button, .secondary-button, .check-button { transition: transform var(--instant) var(--motion-tactile), background-color var(--fast); }

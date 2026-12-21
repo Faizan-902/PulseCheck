@@ -55,10 +55,12 @@ export function Topbar({
           ))}
         </nav>
         <div className="topbar-actions">
-          <span className={`system-pill ${systemTone}`}>
-            <span className="live-dot" />
-            {systemLabel}
-          </span>
+          {systemLabel && (
+            <span className={`system-pill ${systemTone}`}>
+              <span className="live-dot" />
+              {systemLabel}
+            </span>
+          )}
           <button
             className="primary-button add-button"
             type="button"

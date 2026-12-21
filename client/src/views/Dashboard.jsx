@@ -19,12 +19,7 @@ export function Dashboard({ page, setPage, user, signingOut, handleLogout, messa
   const { clearPageError, pageError, setPageError } = messages;
   const atMonitorLimit = maxEndpointsPerUser != null && summary.total >= maxEndpointsPerUser;
   const currentDown = summary.down > 0;
-  const systemPending = !summary.total || summary.unchecked > 0;
-  const systemTone = currentDown
-    ? 'system-degraded'
-    : systemPending
-      ? 'system-pending'
-      : 'system-operational';
+  const systemTone = currentDown ? 'system-degraded' : 'system-pending';
   const systemLabel = loading
     ? 'Loading status'
     : !summary.total
@@ -33,7 +28,7 @@ export function Dashboard({ page, setPage, user, signingOut, handleLogout, messa
         ? 'Degraded'
         : summary.unchecked
           ? 'Awaiting first checks'
-          : 'All monitored endpoints up';
+          : null;
 
   function navigate(nextPage) {
     setPage(nextPage);
