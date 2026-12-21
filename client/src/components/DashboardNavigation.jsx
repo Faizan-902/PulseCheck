@@ -10,6 +10,8 @@ const pages = [
 ];
 
 export function Topbar({
+  dark,
+  toggleTheme,
   page,
   onNavigate,
   hasOpenIncidents,
@@ -35,7 +37,7 @@ export function Topbar({
             onNavigate('overview');
           }}
         />
-        <nav className="primary-nav" aria-label="Workspace">
+        <nav className="primary-nav" style={{ '--active-tab': pages.findIndex(({ id }) => id === page) }} aria-label="Workspace">
           {pages.map(({ id, label }) => (
             <button
               className="nav-item"
@@ -44,6 +46,7 @@ export function Topbar({
               key={id}
               onClick={() => onNavigate(id)}
             >
+              <Icon name={id} size={15} />
               {label}
               {id === 'incidents' && hasOpenIncidents && (
                 <span className="nav-indicator" aria-label="Open incidents" />
@@ -65,6 +68,10 @@ export function Topbar({
           >
             <Icon name="plus" size={16} />
             <span>Add monitor</span>
+          </button>
+          <button className="icon-button theme-switch" type="button" aria-label="Dark mode" aria-pressed={dark}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+            <Icon key={String(dark)} name={dark ? 'sun' : 'moon'} size={17} />
           </button>
           <ProfileMenu
             user={user}

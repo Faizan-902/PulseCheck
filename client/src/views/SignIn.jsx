@@ -48,7 +48,7 @@ function AuthStory() {
       </div>
       <img
         className="auth-hero-image"
-        src="/images/pulsecheck-glass.jpg"
+        src="/images/pulse-ribbon.jpg"
         fetchPriority="high"
         width="1200"
         height="800"
@@ -94,6 +94,8 @@ export function SignIn({ onAuthenticate, serviceError = '', mode = 'login' }) {
   const [busy, setBusy] = useState(false);
   const [oauthError, setOauthError] = useState(() => readOAuthErrorFromHash());
   const formRef = useRef(null);
+  const [previousMode, setPreviousMode] = useState(mode);
+  const [hasSwitched, setHasSwitched] = useState(false);
   const isSignup = mode === 'signup';
 
   useEffect(() => {
@@ -102,13 +104,18 @@ export function SignIn({ onAuthenticate, serviceError = '', mode = 'login' }) {
     return () => window.removeEventListener('hashchange', syncOAuthError);
   }, []);
 
-  function changeMode(nextMode) {
-    if (busy || nextMode === mode) return;
-    window.location.hash = nextMode === 'signup' ? 'signup' : 'signin';
+  if (previousMode !== mode) {
+    setPreviousMode(mode);
+    setHasSwitched(true);
     setForm((current) => ({ ...current, password: '' }));
     setVisiblePassword(false);
     setErrors({});
     setError(null);
+  }
+
+  function changeMode(nextMode) {
+    if (busy || nextMode === mode) return;
+    window.location.hash = nextMode === 'signup' ? 'signup' : 'signin';
   }
 
   function updateField(event) {
@@ -169,7 +176,7 @@ export function SignIn({ onAuthenticate, serviceError = '', mode = 'login' }) {
       </header>
       <main className="auth-layout">
         <section id="signin" className="auth-form-side" aria-labelledby="auth-form-heading">
-          <div className="auth-form-wrap">
+          <div className="auth-form-wrap" data-mode={mode} data-switched={hasSwitched}>
             <div className="auth-mode" role="group" aria-label="Account access">
               <button
                 type="button"
@@ -188,84 +195,86 @@ export function SignIn({ onAuthenticate, serviceError = '', mode = 'login' }) {
                 Sign up
               </button>
             </div>
-            <h2 id="auth-form-heading">{isSignup ? 'Create your account' : 'Welcome back'}</h2>
-            <p className="auth-subtitle">
-              {isSignup ? 'Start monitoring your endpoints.' : 'Sign in to your monitoring workspace.'}
-            </p>
-            {(error || oauthError || serviceError) && (
-              <div className="auth-error" role="alert">
-                {error?.message ?? (oauthError || serviceError)}
-                {error?.code === 'EMAIL_IN_USE' && (
-                  <button type="button" onClick={() => changeMode('login')}>
-                    Sign in instead
-                  </button>
-                )}
-              </div>
-            )}
-            <form ref={formRef} className="auth-form" onSubmit={submit} noValidate>
-              <fieldset disabled={busy}>
-                {isSignup && (
+            <div className="auth-mode-panel">
+              <h2 id="auth-form-heading">{isSignup ? 'Create your account' : 'Welcome back'}</h2>
+              <p className="auth-subtitle">
+                {isSignup ? 'Start monitoring your endpoints.' : 'Sign in to your monitoring workspace.'}
+              </p>
+              {(error || oauthError || serviceError) && (
+                <div className="auth-error" role="alert">
+                  {error?.message ?? (oauthError || serviceError)}
+                  {error?.code === 'EMAIL_IN_USE' && (
+                    <button type="button" onClick={() => changeMode('login')}>
+                      Sign in instead
+                    </button>
+                  )}
+                </div>
+              )}
+              <form ref={formRef} className="auth-form" onSubmit={submit} noValidate>
+                <fieldset disabled={busy}>
+                  {isSignup && (
+                    <Field
+                      name="name"
+                      label="Your name"
+                      autoComplete="name"
+                      maxLength={100}
+                      required
+                      error={errors.name}
+                      value={form.name}
+                      onChange={updateField}
+                    />
+                  )}
                   <Field
-                    name="name"
-                    label="Your name"
-                    autoComplete="name"
-                    maxLength={100}
+                    name="email"
+                    label="Email address"
+                    type="email"
+                    autoComplete="username"
+                    maxLength={320}
                     required
-                    error={errors.name}
-                    value={form.name}
+                    error={errors.email}
+                    value={form.email}
                     onChange={updateField}
                   />
-                )}
-                <Field
-                  name="email"
-                  label="Email address"
-                  type="email"
-                  autoComplete="username"
-                  maxLength={320}
-                  required
-                  error={errors.email}
-                  value={form.email}
-                  onChange={updateField}
-                />
-                <Field
-                  name="password"
-                  label="Password"
-                  type={visiblePassword ? 'text' : 'password'}
-                  autoComplete={isSignup ? 'new-password' : 'current-password'}
-                  minLength={isSignup ? 12 : undefined}
-                  maxLength={128}
-                  required
-                  hint={isSignup && errors.password !== passwordHint ? passwordHint : undefined}
-                  error={errors.password}
-                  value={form.password}
-                  onChange={updateField}
-                >
-                  <button
-                    className="auth-password-toggle"
-                    type="button"
-                    aria-pressed={visiblePassword}
-                    aria-controls="auth-password"
-                    onClick={() => setVisiblePassword((current) => !current)}
+                  <Field
+                    name="password"
+                    label="Password"
+                    type={visiblePassword ? 'text' : 'password'}
+                    autoComplete={isSignup ? 'new-password' : 'current-password'}
+                    minLength={isSignup ? 12 : undefined}
+                    maxLength={128}
+                    required
+                    hint={isSignup && errors.password !== passwordHint ? passwordHint : undefined}
+                    error={errors.password}
+                    value={form.password}
+                    onChange={updateField}
                   >
-                    {visiblePassword ? 'Hide' : 'Show'}
-                    <span className="sr-only"> password</span>
+                    <button
+                      className="auth-password-toggle"
+                      type="button"
+                      aria-pressed={visiblePassword}
+                      aria-controls="auth-password"
+                      onClick={() => setVisiblePassword((current) => !current)}
+                    >
+                      {visiblePassword ? 'Hide' : 'Show'}
+                      <span className="sr-only"> password</span>
+                    </button>
+                  </Field>
+                  <button className="primary-button auth-submit" type="submit" disabled={busy}>
+                    {busy && <span className="button-spinner" aria-hidden="true" />}
+                    {busy
+                      ? isSignup
+                        ? 'Creating account…'
+                        : 'Signing in…'
+                      : isSignup
+                        ? 'Create account'
+                        : 'Sign in'}
                   </button>
-                </Field>
-                <button className="primary-button auth-submit" type="submit" disabled={busy}>
-                  {busy && <span className="button-spinner" aria-hidden="true" />}
-                  {busy
-                    ? isSignup
-                      ? 'Creating account…'
-                      : 'Signing in…'
-                    : isSignup
-                      ? 'Create account'
-                      : 'Sign in'}
-                </button>
-              </fieldset>
-              <span className="sr-only" role="status">
-                {busy ? (isSignup ? 'Creating account' : 'Signing in') : ''}
-              </span>
-            </form>
+                </fieldset>
+                <span className="sr-only" role="status">
+                  {busy ? (isSignup ? 'Creating account' : 'Signing in') : ''}
+                </span>
+              </form>
+            </div>
             <div className="auth-divider" aria-hidden="true">
               <span>or</span>
             </div>

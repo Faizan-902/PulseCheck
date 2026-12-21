@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AddMonitorDialog } from '../components/AddMonitorDialog.jsx';
 import { Topbar } from '../components/DashboardNavigation.jsx';
 import { DeleteMonitorDialog } from '../components/DeleteMonitorDialog.jsx';
@@ -5,6 +6,15 @@ import { Incidents } from './Incidents.jsx';
 import { MonitorOverview } from './MonitorOverview.jsx';
 
 export function Dashboard({ page, setPage, user, signingOut, handleLogout, messages, monitors, incidents }) {
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('pulsecheck.workspace.theme') === 'dark'; }
+    catch { return false; }
+  });
+  function toggleTheme() {
+    setDark(!dark);
+    try { localStorage.setItem('pulsecheck.workspace.theme', dark ? 'light' : 'dark'); }
+    catch { /* The preference still applies for this session. */ }
+  }
   const { summary, loading, maxEndpointsPerUser, scheduling, hasOpenIncidents } = monitors;
   const { clearPageError, pageError, setPageError } = messages;
   const atMonitorLimit = maxEndpointsPerUser != null && summary.total >= maxEndpointsPerUser;
@@ -31,8 +41,10 @@ export function Dashboard({ page, setPage, user, signingOut, handleLogout, messa
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={dark ? 'dark' : 'light'}>
       <Topbar
+        dark={dark}
+        toggleTheme={toggleTheme}
         page={page}
         onNavigate={navigate}
         hasOpenIncidents={hasOpenIncidents}

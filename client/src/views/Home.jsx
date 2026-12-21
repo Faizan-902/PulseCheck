@@ -35,7 +35,7 @@ export function Home() {
             Create your account <span className="home-action-arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <img src="/images/pulsecheck-glass.jpg" width="1200" height="800" fetchPriority="high" alt="" />
+        <img src="/images/pulse-ribbon.jpg" width="1200" height="800" fetchPriority="high" alt="" />
       </main>
     </div>
   );

@@ -93,9 +93,10 @@ export function LatencyChart({ checks, loading, error, onRetry, emptyInRange = f
         <text className="latency-axis-title" x={(chart.padding.left + plotRight) / 2} y={chart.height - 8} textAnchor="middle">Time</text>
         {chart.segments.map((segment, index) => segment.length > 1 && <path
           key={`segment-${index}`}
-          className="latency-line"
+          className="latency-line" pathLength="1"
           d={segment.map((point, pointIndex) => `${pointIndex ? 'L' : 'M'} ${point.x} ${point.y}`).join(' ')}
         />)}
+        {active && <line className="latency-crosshair" x1={active.x} x2={active.x} y1={chart.padding.top} y2={plotBottom} />}
         {chart.points.map((point, index) => {
           const statusClass = point.status.toLowerCase();
           const label = `${point.status} · ${point.latencyMs === null ? 'latency unavailable' : `${point.latencyMs} ms`} · ${fullTimestamp(point.checkedAt)}`;
